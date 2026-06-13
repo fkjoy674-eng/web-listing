@@ -1,0 +1,594 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+.pg{
+  background:#faf8f3;
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  padding:0 0 48px;
+}
+
+.hero-band{
+  background:linear-gradient(160deg,#1a1209 0%,#2e1f08 40%,#3b2a0f 100%);
+  padding:48px 32px 0;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-band::before{
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%);
+}
+
+.hero-band::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:80px;
+  background:#faf8f3;
+  clip-path:ellipse(60% 100% at 50% 100%);
+}
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding-bottom:70px;
+}
+
+.monogram{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:5px;
+  color:rgba(212,175,55,0.6);
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+
+.photos-row{
+  display:flex;
+  gap:20px;
+  align-items:flex-end;
+  justify-content:center;
+  margin-bottom:28px;
+}
+
+.photo-frame-main{
+  width:110px;height:110px;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(135deg,#d4af37,#f5d97a,#b8892a,#d4af37);
+  box-shadow:0 8px 40px rgba(0,0,0,0.4),0 0 0 6px rgba(212,175,55,0.1);
+  flex-shrink:0;
+}
+
+.photo-frame-daughter{
+  width:76px;height:76px;
+  border-radius:50%;
+  padding:2.5px;
+  background:linear-gradient(135deg,#d4af37,#f5d97a,#b8892a);
+  box-shadow:0 6px 24px rgba(0,0,0,0.35);
+  flex-shrink:0;
+}
+
+.photo-inner{
+  width:100%;height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid #1a1209;
+}
+
+.photo-inner img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+.daughter-label{
+  font-size:10px;
+  color:rgba(212,175,55,0.5);
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-align:center;
+  margin-top:8px;
+}
+
+.photo-col{display:flex;flex-direction:column;align-items:center;}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:700;
+  color:#faf0d7;
+  letter-spacing:1px;
+  line-height:1.15;
+  margin-bottom:6px;
+}
+
+.hero-bn{
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  font-weight:400;
+  font-style:italic;
+  color:rgba(212,175,55,0.65);
+  margin-bottom:14px;
+  letter-spacing:1px;
+}
+
+.gold-rule{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,#d4af37,transparent);
+  margin:0 auto 14px;
+}
+
+.hero-tagline{
+  font-size:12px;
+  font-weight:300;
+  color:rgba(245,217,122,0.5);
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.body-wrap{
+  max-width:680px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+.section-eyebrow{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#b8892a;
+  margin:36px 0 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.section-eyebrow::after{
+  content:'';
+  flex:1;
+  height:0.5px;
+  background:linear-gradient(90deg,rgba(184,137,42,0.4),transparent);
+}
+
+.cards-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.info-tile{
+  background:#ffffff;
+  border:0.5px solid rgba(184,137,42,0.2);
+  border-radius:14px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s;
+}
+
+.info-tile:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(184,137,42,0.12);
+  border-color:rgba(184,137,42,0.4);
+}
+
+.tile-icon{
+  width:40px;height:40px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.ic-loc{background:#fff7e6;}
+.ic-home{background:#fef3f2;}
+.ic-bday{background:#fff0f8;}
+.ic-love{background:#fff0f8;}
+.ic-edu{background:#f0f8ff;}
+.ic-gen{background:#f0fff4;}
+
+.tile-body{}
+
+.tile-lbl{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#b8892a;
+  margin-bottom:3px;
+}
+
+.tile-val{
+  font-size:13px;
+  font-weight:400;
+  color:#2c1e08;
+  line-height:1.4;
+}
+
+.family-card{
+  background:#fff;
+  border:0.5px solid rgba(184,137,42,0.2);
+  border-radius:18px;
+  overflow:hidden;
+  margin-top:0;
+}
+
+.family-header{
+  background:linear-gradient(120deg,#fdf6e3,#ffefc2);
+  padding:20px 24px 16px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.daughter-thumb{
+  width:56px;height:56px;
+  border-radius:50%;
+  padding:2px;
+  background:linear-gradient(135deg,#d4af37,#f5d97a);
+  flex-shrink:0;
+  box-shadow:0 4px 16px rgba(212,175,55,0.25);
+}
+
+.daughter-thumb-inner{
+  width:100%;height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  border:1.5px solid #fff;
+}
+
+.daughter-thumb-inner img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+.family-text{}
+
+.family-title{
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:600;
+  color:#2c1e08;
+  margin-bottom:2px;
+}
+
+.family-sub{
+  font-size:12px;
+  color:#b8892a;
+  font-weight:400;
+  letter-spacing:0.5px;
+}
+
+.family-body{
+  padding:16px 24px 20px;
+  border-top:0.5px solid rgba(184,137,42,0.12);
+}
+
+.family-desc{
+  font-size:13px;
+  color:#5a3e1b;
+  line-height:1.7;
+  font-weight:300;
+}
+
+.hobbies-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.hobby-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  background:#fff;
+  border:0.5px solid rgba(184,137,42,0.3);
+  border-radius:40px;
+  font-size:13px;
+  color:#5a3e1b;
+  font-weight:400;
+  transition:all 0.25s ease;
+  cursor:default;
+}
+
+.hobby-chip:hover{
+  background:#fdf6e3;
+  border-color:#d4af37;
+  color:#2c1e08;
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(212,175,55,0.15);
+}
+
+.chip-icon{
+  width:28px;height:28px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#d4af37,#f5d97a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  color:#3b2a0f;
+  font-weight:500;
+  flex-shrink:0;
+}
+
+.tiktok-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px 22px;
+  background:#fff;
+  border:0.5px solid rgba(184,137,42,0.2);
+  border-radius:16px;
+  text-decoration:none;
+  transition:all 0.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.tiktok-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:3px;
+  background:linear-gradient(180deg,#d4af37,#f5d97a);
+}
+
+.tiktok-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 36px rgba(212,175,55,0.15);
+  border-color:rgba(184,137,42,0.4);
+}
+
+.tt-logo{
+  width:46px;height:46px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#69c9d0 0%,#ee1d52 100%);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-weight:700;
+  font-size:16px;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(238,29,82,0.25);
+}
+
+.tt-info{flex:1;}
+
+.tt-platform{
+  font-size:10px;
+  font-weight:500;
+  color:#b8892a;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  margin-bottom:3px;
+}
+
+.tt-handle{
+  font-size:14px;
+  font-weight:500;
+  color:#2c1e08;
+}
+
+.tt-arrow{
+  color:#d4af37;
+  font-size:20px;
+  font-weight:300;
+}
+
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:0;
+}
+
+.stat-tile{
+  background:#fff;
+  border:0.5px solid rgba(184,137,42,0.18);
+  border-radius:14px;
+  padding:18px 14px;
+  text-align:center;
+  transition:all 0.25s ease;
+}
+
+.stat-tile:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(212,175,55,0.12);
+  border-color:#d4af37;
+}
+
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:700;
+  color:#b8892a;
+  display:block;
+  line-height:1;
+  margin-bottom:6px;
+}
+
+.stat-l{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#9a7a3a;
+}
+
+.footer-strip{
+  text-align:center;
+  margin-top:40px;
+  padding:20px;
+  border-top:0.5px solid rgba(184,137,42,0.15);
+}
+
+.footer-text{
+  font-size:11px;
+  color:#c8a850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+</style>
+
+<div class="pg">
+  <div class="hero-band">
+    <div class="hero-inner">
+      <p class="hero-tagline">Comedy · Music · Family</p>
+      <p class="monogram">W · O · H · I · D</p>
+      <div class="photos-row">
+        <div class="photo-col">
+          <div class="photo-frame-daughter">
+            <div class="photo-inner">
+              <img src="485328196_2882295591961624_3937211507131525248_n.jpg"
+                alt="Daughter"
+                onerror="this.style.display='none';this.parentElement.style.background='#d4af37';this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#2c1e08;font-weight:700;font-size:20px;\'>&#9829;</div>'"
+              />
+            </div>
+          </div>
+          <p class="daughter-label">Daughter</p>
+        </div>
+        <div class="photo-frame-main">
+          <div class="photo-inner">
+            <img src="481774063_2865739446950572_6110992512956213249_n.jpg"
+              alt="Wahiduzzaman Ohid"
+              onerror="this.style.display='none';this.parentElement.style.background='#3b2a0f';this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-family:Playfair Display,serif;font-size:26px;font-weight:700;color:#d4af37;\'>WO</div>'"
+            />
+          </div>
+        </div>
+      </div>
+      <h1 class="hero-name">Wahiduzzaman Ohid</h1>
+      <div class="gold-rule"></div>
+    </div>
+  </div>
+
+  <div class="body-wrap">
+
+    <p class="section-eyebrow">About</p>
+    <div class="cards-grid">
+      <div class="info-tile">
+        <div class="tile-icon ic-loc">&#127961;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">Current City</p>
+          <p class="tile-val">Dhaka, Bangladesh</p>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon ic-home">&#127968;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">Hometown</p>
+          <p class="tile-val">Barisal</p>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon ic-bday">&#127874;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">Birthday</p>
+          <p class="tile-val">March 5, 1982</p>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon ic-love">&#128149;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">Status</p>
+          <p class="tile-val">Married since Sept 2003</p>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon ic-edu">&#127891;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">School</p>
+          <p class="tile-val">বলদিয়া মলুহার মাধ্যমিক বিদ্যালয় · 1998</p>
+        </div>
+      </div>
+      <div class="info-tile">
+        <div class="tile-icon ic-gen">&#128100;</div>
+        <div class="tile-body">
+          <p class="tile-lbl">Gender</p>
+          <p class="tile-val">Male</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-eyebrow">Family</p>
+    <div class="family-card">
+      <div class="family-header">
+        <div class="daughter-thumb">
+          <div class="daughter-thumb-inner">
+            <img src="485328196_2882295591961624_3937211507131525248_n.jpg"
+              alt="Daughter"
+              onerror="this.style.display='none';this.parentElement.innerHTML='&#9829;'"
+            />
+          </div>
+        </div>
+        <div class="family-text">
+          <p class="famiy-title">His Daughter</p>
+          <p class="family-sub">Pride of the family</p>
+        </div>
+      </div>
+      <div class="family-body">
+        <p class="family-desc">A proud father from Barisal, now living in Dhaka, Wahid has been happily married since September 27, 2003. His daughter is his world — bringing joy, laughter, and inspiration to his life every day.</p>
+      </div>
+    </div>
+
+    <p class="section-eyebrow">Hobbies</p>
+    <div class="hobbies-row">
+      <div class="hobby-chip"><div class="chip-icon">&#127917;</div> Comedy</div>
+      <div class="hobby-chip"><div class="chip-icon">&#127925;</div> Singing</div>
+    </div>
+
+    <p class="section-eyebrow">Social</p>
+    <a href="https://tiktok.com/@waheduzzaman.wahi3" class="tiktok-card" target="_blank" rel="noopener">
+      <div class="tt-logo">tt</div>
+      <div class="tt-info">
+        <p class="tt-platform">TikTok</p>
+        <p class="tt-handle">@waheduzzaman.wahi3</p>
+      </div>
+      <span class="tt-arrow">&#8594;</span>
+    </a>
+    <a href="https://web.facebook.com/waheduzzaman.ohid" class="tiktok-card" target="_blank" rel="noopener">
+      <div class="tt-logo" style="background:linear-gradient(135deg,#1877f2 0%,#0a66c2 100%);">f</div>
+      <div class="tt-info">
+        <p class="tt-platform">Facebook</p>
+        <p class="tt-handle">waheduzzaman.ohid</p>
+      </div>
+      <span class="tt-arrow">&#8594;</span>
+    </a>
+
+    <p class="section-eyebrow">Milestones</p>
+    <div class="stats-row">
+      <div class="stat-tile">
+        <span class="stat-n">44</span>
+        <span class="stat-l">Years Young</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-n">23</span>
+        <span class="stat-l">Years Married</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-n">2</span>
+        <span class="stat-l">Passions</span>
+      </div>
+    </div>
+
+    <div class="footer-strip">
+      <p class="footer-text">Barisal · Dhaka · Class of 1998</p>
+    </div>
+  </div>
+</div>
